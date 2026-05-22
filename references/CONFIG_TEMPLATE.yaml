@@ -1,0 +1,26 @@
+控制管线各项全局参数的默认配置文件。
+
+```yaml
+# ----------------------------------------------------
+# 视频目标检测标注与训练管线 - 配置文件
+# ----------------------------------------------------
+
+video_processing:
+  frame_extraction_interval: 10  # 抽帧步长 (每隔 N 帧捕获一幅图像)
+  resize_width: 1280             # 提取过程的分辨率重置宽
+  resize_height: 720            # 提取过程的分辨率重置高
+
+auto_label:
+  detector: "owlv2"              # 基础检测算法 (owlv2, grounding-dino)
+  confidence_threshold: 0.35     # 零样本检测的初始置信度阈值过滤
+
+vlm_verification:
+  model: "gpt-4o-mini"           # 云端审查 VLM 模型版本
+  crop_padding_ratio: 0.1        # 裁剪框向外适当延伸的像素比例，防止截断物体
+  prompt_template: "这张裁剪图中是否含有物体 '{class_name}'? 请仅回答 'yes' 或 'no'。"
+
+yolo_training:
+  base_model: "yolov8n.pt"       # 预训练初始权重 (n, s, m, l, x)
+  epochs: 50                     # 训练迭代周期
+  batch_size: 16                 # 训练单批次尺寸大小
+  device: 0                      # 使用的 GPU 序号，无卡可用 'cpu'
